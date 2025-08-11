@@ -2,6 +2,8 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
+import { AuthProvider } from './context/AuthContext';
+import { GameProvider } from './context/GameContext';
 import Home from './pages/Home';
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -10,6 +12,7 @@ import GameDetail from './pages/GameDetail';
 import CreateGame from './pages/CreateGame';
 import Profile from './pages/Profile';
 import Leaderboard from './pages/Leaderboard';
+import Friends from './pages/Friends';
 import Navbar from './components/navigation/Navbar';
 
 // Create a theme
@@ -42,19 +45,24 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Router>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/games" element={<GameList />} />
-          <Route path="/game/:id" element={<GameDetail />} />
-          <Route path="/create-game" element={<CreateGame />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/leaderboard" element={<Leaderboard />} />
-        </Routes>
-      </Router>
+      <AuthProvider>
+        <GameProvider>
+          <Router>
+            <Navbar />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/games" element={<GameList />} />
+              <Route path="/game/:id" element={<GameDetail />} />
+              <Route path="/create-game" element={<CreateGame />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/friends" element={<Friends />} />
+              <Route path="/leaderboard" element={<Leaderboard />} />
+            </Routes>
+          </Router>
+        </GameProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 }
